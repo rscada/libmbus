@@ -292,9 +292,13 @@ typedef struct _mbus_tm {
 
     struct tm timeinfo;
 
+    int recurring;
     bool valid;
 
 } mbus_tm;
+
+#define MBUS_TM_RECURRING_ANNUALLY 1
+#define MBUS_TM_RECURRING_MONTHLY   2
 
 //
 // for compatibility with non-gcc compilers:

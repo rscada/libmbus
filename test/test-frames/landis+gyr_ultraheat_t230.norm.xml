@@ -305,7 +305,7 @@
         <Device>0</Device>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2027-01-01T00:00:00</Value>
+        <Value>--01-01T00:00:00</Value>
     </DataRecord>
 
     <DataRecord id="33">

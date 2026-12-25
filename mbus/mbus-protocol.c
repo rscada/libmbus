@@ -885,6 +885,7 @@ mbus_tm_decode(mbus_tm *t, const unsigned char *t_data, size_t t_data_size)
     t->timeinfo.tm_wday  = 0;
     t->timeinfo.tm_yday  = 0;
     t->timeinfo.tm_isdst = 0;
+    t->recurring = 0;
     t->valid = false;
 
     if (t_data == NULL)
@@ -956,8 +957,24 @@ mbus_tm_decode(mbus_tm *t, const unsigned char *t_data, size_t t_data_size)
         return -1;
     }
 
-    t->timeinfo.tm_mon  = month - 1;
-    t->timeinfo.tm_year = 100 * hundred_year + year;
+    if (month == 15 && year == 127)
+    {
+        t->timeinfo.tm_mon  = 0;
+        t->timeinfo.tm_year = 0;
+        t->recurring = MBUS_TM_RECURRING_MONTHLY;
+    }
+    else if (year == 127)
+    {
+        t->timeinfo.tm_mon  = month - 1;
+        t->timeinfo.tm_year = 0;
+        t->recurring = MBUS_TM_RECURRING_ANNUALLY;
+    }
+    else
+    {
+        t->timeinfo.tm_mon  = month - 1;
+        t->timeinfo.tm_year = 100 * hundred_year + year;
+    }
+
     t->valid = true;
 
     return 0;
@@ -975,6 +992,17 @@ mbus_tm_date(char *dst, size_t len, mbus_tm *t)
     {
         dst[0] = '\0';
         return 0;
+    }
+
+    switch (t->recurring)
+    {
+        case MBUS_TM_RECURRING_ANNUALLY:
+            return snprintf(dst, len, "--%02d-%02d",
+                            t->timeinfo.tm_mon + 1,
+                            t->timeinfo.tm_mday);
+        case MBUS_TM_RECURRING_MONTHLY:
+            return snprintf(dst, len, "---%02d",
+                            t->timeinfo.tm_mday);
     }
 
     return snprintf(dst, len, "%04d-%02d-%02d",
@@ -995,6 +1023,23 @@ mbus_tm_datetime(char *dst, size_t len, mbus_tm *t)
     {
         dst[0] = '\0';
         return 0;
+    }
+
+    switch (t->recurring)
+    {
+        case MBUS_TM_RECURRING_ANNUALLY:
+            return snprintf(dst, len, "--%02d-%02dT%02d:%02d:%02d",
+                            t->timeinfo.tm_mon + 1,
+                            t->timeinfo.tm_mday,
+                            t->timeinfo.tm_hour,
+                            t->timeinfo.tm_min,
+                            t->timeinfo.tm_sec);
+        case MBUS_TM_RECURRING_MONTHLY:
+            return snprintf(dst, len, "---%02dT%02d:%02d:%02d",
+                            t->timeinfo.tm_mday,
+                            t->timeinfo.tm_hour,
+                            t->timeinfo.tm_min,
+                            t->timeinfo.tm_sec);
     }
 
     return snprintf(dst, len, "%04d-%02d-%02dT%02d:%02d:%02d",
