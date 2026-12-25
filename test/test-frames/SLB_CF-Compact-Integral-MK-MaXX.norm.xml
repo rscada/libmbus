@@ -89,7 +89,7 @@
         <StorageNumber>0</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2014-03-13T14:02:00Z</Value>
+        <Value>2014-03-13T14:02:00</Value>
     </DataRecord>
 
     <DataRecord id="10">

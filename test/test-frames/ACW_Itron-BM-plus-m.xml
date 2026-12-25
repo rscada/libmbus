@@ -30,7 +30,7 @@
         <Function>Instantaneous value</Function>
         <StorageNumber>1</StorageNumber>
         <Unit>Time Point (date)</Unit>
-        <Value>2000-00-00</Value>
+        <Value></Value>
     </DataRecord>
 
     <DataRecord id="3">

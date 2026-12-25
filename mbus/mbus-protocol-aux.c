@@ -835,7 +835,7 @@ int mbus_variable_value_decode(mbus_data_record *record, double *value_out_real,
 {
     int result = 0;
     unsigned char vif, vife;
-    struct tm time;
+    mbus_tm time;
     int value_out_int;
     long long value_out_long_long;
     *value_out_real = 0.0;
@@ -877,18 +877,8 @@ int mbus_variable_value_decode(mbus_data_record *record, double *value_out_real,
                         MBUS_ERROR("Unable to allocate memory");
                         return -1;
                     }
-                    if (record->data[0] == 0xFF && record->data[1] == 0xFF)
-                    {
-                        (*value_out_str)[0] = '\0';
-                    }
-                    else
-                    {
-                        mbus_data_tm_decode(&time, record->data, 2);
-                        *value_out_str_size = snprintf(*value_out_str, 11, "%04d-%02d-%02d",
-                                                     (time.tm_year + 1900),
-                                                     (time.tm_mon + 1),
-                                                      time.tm_mday);
-                    }
+                    mbus_tm_decode(&time, record->data, 2);
+                    *value_out_str_size = mbus_tm_date(*value_out_str, 11, &time);
                     result = 0;
                 }
                 else  // normal integer
@@ -911,19 +901,13 @@ int mbus_variable_value_decode(mbus_data_record *record, double *value_out_real,
                     ((record->drh.vib.vif == 0xFD) && (vife == 0x30)) ||
                     ((record->drh.vib.vif == 0xFD) && (vife == 0x70)))
                 {
-                    mbus_data_tm_decode(&time, record->data, 4);
+                    mbus_tm_decode(&time, record->data, 4);
                     if ((*value_out_str = (char*) malloc(21)) == NULL)
                     {
                         MBUS_ERROR("Unable to allocate memory");
                         return -1;
                     }
-                    *value_out_str_size = snprintf(*value_out_str, 21, "%04d-%02d-%02dT%02d:%02d:%02dZ",
-                                                 (time.tm_year + 1900),
-                                                 (time.tm_mon + 1),
-                                                  time.tm_mday,
-                                                  time.tm_hour,
-                                                  time.tm_min,
-                                                  time.tm_sec);
+                    *value_out_str_size = mbus_tm_datetime(*value_out_str, 21, &time);
                     result = 0;
                 }
                 else  // normal integer
@@ -946,19 +930,13 @@ int mbus_variable_value_decode(mbus_data_record *record, double *value_out_real,
                     ((record->drh.vib.vif == 0xFD) && (vife == 0x30)) ||
                     ((record->drh.vib.vif == 0xFD) && (vife == 0x70)))
                 {
-                    mbus_data_tm_decode(&time, record->data, 6);
+                    mbus_tm_decode(&time, record->data, 6);
                     if ((*value_out_str = (char*) malloc(21)) == NULL)
                     {
                         MBUS_ERROR("Unable to allocate memory");
                         return -1;
                     }
-                    *value_out_str_size = snprintf(*value_out_str, 21, "%04d-%02d-%02dT%02d:%02d:%02dZ",
-                                                 (time.tm_year + 1900),
-                                                 (time.tm_mon + 1),
-                                                  time.tm_mday,
-                                                  time.tm_hour,
-                                                  time.tm_min,
-                                                  time.tm_sec);
+                    *value_out_str_size = mbus_tm_datetime(*value_out_str, 21, &time);
                     result = 0;
                 }
                 else  // normal integer
