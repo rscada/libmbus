@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<MBusData>
+
+    <SlaveInformation>
+        <Id>12345678</Id>
+        <Medium>Heat</Medium>
+        <AccessNumber>1</AccessNumber>
+        <Status>00</Status>
+    </SlaveInformation>
+
+    <DataRecord id="0">
+        <Function>Actual value</Function>
+        <Unit>100 kJ</Unit>
+        <Value>1234</Value>
+    </DataRecord>
+
+    <DataRecord id="1">
+        <Function>Actual value</Function>
+        <Unit>MJ</Unit>
+        <Value>56</Value>
+    </DataRecord>
+
+</MBusData>
