@@ -33,7 +33,7 @@
         <StorageNumber>1</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date)</Quantity>
-        <Value>2000-00-00</Value>
+        <Value></Value>
     </DataRecord>
 
     <DataRecord id="3">
@@ -49,7 +49,7 @@
         <StorageNumber>0</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2014-03-13T11:11:00Z</Value>
+        <Value>2014-03-13T11:11:00</Value>
     </DataRecord>
 
     <DataRecord id="5">

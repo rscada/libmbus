@@ -155,7 +155,7 @@
         <StorageNumber>0</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2011-01-05T15:26:00Z</Value>
+        <Value>2011-01-05T15:26:00</Value>
     </DataRecord>
 
     <DataRecord id="17">

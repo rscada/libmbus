@@ -37,7 +37,7 @@
         <Function>Value during error state</Function>
         <StorageNumber>0</StorageNumber>
         <Unit>Time Point (date)</Unit>
-        <Value>2000-00-00</Value>
+        <Value></Value>
     </DataRecord>
 
     <DataRecord id="4">

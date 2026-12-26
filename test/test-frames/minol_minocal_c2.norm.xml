@@ -35,7 +35,7 @@
         <Device>0</Device>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2013-01-01T00:00:00Z</Value>
+        <Value>2013-01-01T00:00:00</Value>
     </DataRecord>
 
     <DataRecord id="3">
@@ -87,7 +87,7 @@
         <StorageNumber>1</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2011-09-01T08:30:00Z</Value>
+        <Value>2011-09-01T08:30:00</Value>
     </DataRecord>
 
     <DataRecord id="9">
@@ -115,7 +115,7 @@
         <Device>0</Device>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2011-09-01T08:30:00Z</Value>
+        <Value>2011-09-01T08:30:00</Value>
     </DataRecord>
 
     <DataRecord id="12">
@@ -139,7 +139,7 @@
         <StorageNumber>0</StorageNumber>
         <Unit>-</Unit>
         <Quantity>Time point (date &amp; time)</Quantity>
-        <Value>2012-01-13T11:53:00Z</Value>
+        <Value>2012-01-13T11:53:00</Value>
     </DataRecord>
 
     <DataRecord id="15">

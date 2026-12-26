@@ -19,11 +19,18 @@
 #define _MBUS_PROTOCOL_H_
 
 #include <stdlib.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <time.h>
 
 #ifdef __cplusplus
 extern "C" {
+#endif
+
+#ifdef __GNUC__
+#define MBUS_DEPRECATED(X) X __attribute__((deprecated))
+#else
+#define MBUS_DEPRECATED(X) X
 #endif
 
 //
@@ -280,6 +287,18 @@ typedef struct _mbus_data_secondary_address {
 
 } mbus_data_secondary_address;
 
+
+typedef struct _mbus_tm {
+
+    struct tm timeinfo;
+
+    int recurring;
+    bool valid;
+
+} mbus_tm;
+
+#define MBUS_TM_RECURRING_ANNUALLY 1
+#define MBUS_TM_RECURRING_MONTHLY   2
 
 //
 // for compatibility with non-gcc compilers:
@@ -630,7 +649,10 @@ int mbus_data_long_long_decode(unsigned char *int_data, size_t int_data_size, lo
 
 float mbus_data_float_decode(unsigned char *float_data);
 
-void mbus_data_tm_decode(struct tm *t, unsigned char *t_data, size_t t_data_size);
+MBUS_DEPRECATED(void mbus_data_tm_decode(struct tm *t, unsigned char *t_data, size_t t_data_size));
+int mbus_tm_decode(mbus_tm *t, const unsigned char *t_data, size_t t_data_size);
+int mbus_tm_date(char *dst, size_t len, mbus_tm *t);
+int mbus_tm_datetime(char *dst, size_t len, mbus_tm *t);
 
 void mbus_data_str_decode(unsigned char *dst, const unsigned char *src, size_t len);
 
